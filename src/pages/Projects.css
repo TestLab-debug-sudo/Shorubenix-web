@@ -1,0 +1,203 @@
+/* ============================================================
+   SHORUBENIX PROJECTS PAGE STYLES
+   ============================================================ */
+
+.projects-page {
+  min-height: 100vh;
+  padding-top: 120px;
+  background: #000000;
+  color: var(--text-body);
+}
+
+.projects-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center !important;
+  padding: 40px 0 20px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.projects-hero__title {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;
+  text-wrap: balance;
+}
+
+.projects-hero__sub {
+  text-align: center !important;
+  margin: 12px auto 0 auto !important;
+  width: 100%;
+  max-width: 680px;
+  text-wrap: balance;
+}
+
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 40px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-dark);
+  background: var(--bg-glass);
+}
+
+@media (min-width: 900px) {
+  .controls-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  color: var(--text-white);
+  font-size: 0.92rem;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 16px rgba(33, 182, 255, 0.3);
+  outline: none;
+}
+
+.tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-body);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  background: rgba(33, 182, 255, 0.15);
+  color: var(--gold-light);
+  border-color: var(--border-gold);
+}
+
+.tab-btn.active {
+  background: var(--gold-gradient);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(33, 182, 255, 0.4);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  padding: clamp(20px, 4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-dark);
+  transition: var(--transition);
+  max-width: 100%;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-gold);
+  box-shadow: 0 16px 40px rgba(33, 182, 255, 0.25);
+}
+
+.project-category-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  background: rgba(33, 182, 255, 0.12);
+  border: 1px solid rgba(33, 182, 255, 0.3);
+  border-radius: 100px;
+  padding: 4px 10px;
+  margin-bottom: 18px;
+}
+
+.project-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 12px;
+}
+
+.project-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.project-tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.tech-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+}
