@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { ToastContext } from './toastContext'
+import { ToastContext } from './ToastContext'
 import Toast from '../components/feedback/Toast'
 
 export function ToastProvider({ children }) {
