@@ -1,0 +1,110 @@
+/* ============================================================
+   SHORUBENIX CONTACT PAGE STYLES — CLEAN WHITE ENTERPRISE
+   ============================================================ */
+
+.contact-page {
+  min-height: 100vh;
+  padding-top: 112px;
+  background: #FFFFFF;
+  color: #334155;
+}
+
+.contact-hero {
+  text-align: center;
+  padding: 40px 0 30px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-info-card {
+  padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 36px);
+  border-radius: var(--radius-xl);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+}
+
+.contact-item__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 150, 105, 0.1);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-form {
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 44px) !important;
+  border-radius: var(--radius-xl);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+}
+
+.form-label {
+  color: #0B1F4B;
+  font-weight: 600;
+}
+
+.input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.input-wrap .input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+  color: #0284C7;
+  font-size: 16px;
+}
+
+.form-input, .form-select, .form-textarea {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  color: #0F172A;
+  font-size: 0.95rem;
+  width: 100%;
+  max-width: 100%;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+.form-input::placeholder, .form-textarea::placeholder {
+  color: #94A3B8;
+}
+
+.input-wrap .form-input {
+  padding-left: 48px !important;
+}
+
+.input-wrap .form-textarea {
+  padding: 14px 16px !important;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  background: #FFFFFF;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+  outline: none;
+}
+
+@media (max-width: 1023px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 24px; }
+}
