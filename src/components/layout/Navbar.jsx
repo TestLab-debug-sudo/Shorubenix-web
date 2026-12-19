@@ -336,9 +336,6 @@ export default function Navbar() {
                 <Link to="/verify" className="dropdown-item">
                   <BulletIcon /> Student Certificate Verification
                 </Link>
-                <Link to="/admin" className="dropdown-item">
-                  <BulletIcon /> Admin CMS Portal
-                </Link>
               </div>
             </div>
           </nav>
@@ -442,10 +439,6 @@ export default function Navbar() {
 
             <NavLink to="/verify" className={({ isActive }) => `navbar__mobile-link${isActive ? ' navbar__mobile-link--active' : ''}`} onClick={closeMobile}>
               <span>Student Certificate Verification</span>
-            </NavLink>
-
-            <NavLink to="/admin" className={({ isActive }) => `navbar__mobile-link${isActive ? ' navbar__mobile-link--active' : ''}`} onClick={closeMobile}>
-              <span>Admin CMS Portal</span>
             </NavLink>
 
             <NavLink to="/contact" className={({ isActive }) => `navbar__mobile-link${isActive ? ' navbar__mobile-link--active' : ''}`} onClick={closeMobile}>
