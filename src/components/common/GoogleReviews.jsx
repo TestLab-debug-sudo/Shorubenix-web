@@ -4,11 +4,26 @@ import { FiStar, FiCheckCircle, FiPlusCircle, FiX, FiMessageSquare } from 'react
 import { FaGoogle } from 'react-icons/fa'
 import confetti from 'canvas-confetti'
 import { REVIEWS_DATA } from '../../data/reviews'
+import { SHEETS_CONFIG } from '../../config/sheets.config'
+import { sendContactMessage } from '../../services/contactService'
 import SpotlightCard from './SpotlightCard'
 import Button from './Button'
 
+const REVIEWS_STORAGE_KEY = 'shorubenix_reviews_v1'
+
 export default function GoogleReviews() {
-  const [reviewsList, setReviewsList] = useState(REVIEWS_DATA)
+  const [reviewsList, setReviewsList] = useState(() => {
+    try {
+      const saved = localStorage.getItem(REVIEWS_STORAGE_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed
+      }
+    } catch {
+      // Fallback to default reviews
+    }
+    return REVIEWS_DATA
+  })
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [newReview, setNewReview] = useState({
     name: '',
@@ -40,8 +55,23 @@ export default function GoogleReviews() {
       isLiveUser: true,
     }
 
-    setReviewsList([addedReview, ...reviewsList])
+    const updatedReviews = [addedReview, ...reviewsList]
+    setReviewsList(updatedReviews)
+    try {
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(updatedReviews))
+    } catch {
+      // Ignore storage quota errors
+    }
     setSubmittedSuccess(true)
+
+    // Notify admin via EmailJS + Google Sheets
+    sendContactMessage({
+      name: newReview.name,
+      email: SHEETS_CONFIG.ADMIN_EMAIL,
+      phone: newReview.role || 'Website Reviewer',
+      subject: `New ${newReview.rating}-Star Website Review`,
+      message: newReview.text,
+    }).catch(() => {})
 
     // Trigger celebratory confetti
     confetti({
@@ -51,13 +81,11 @@ export default function GoogleReviews() {
     })
 
     setTimeout(() => {
-      setShowReviewModal(false)
-      setSubmittedSuccess(false)
       setNewReview({ name: '', role: 'Verified Google Reviewer', rating: 5, text: '' })
-    }, 2000)
+    }, 500)
   }
 
-  const googleReviewUrl = 'https://www.google.com/search?q=Shorubenix+Info+Technology+Madurai+reviews'
+  const googleReviewUrl = SHEETS_CONFIG.GOOGLE_REVIEW_LINK
 
   return (
     <div className="w-full">
@@ -177,7 +205,27 @@ export default function GoogleReviews() {
                 <div className="py-8 text-center">
                   <FiCheckCircle size={48} className="text-[#00F5D4] mx-auto mb-3 animate-bounce" />
                   <h4 className="text-xl font-bold text-white mb-1">Review Posted Successfully!</h4>
-                  <p className="text-gray-300 text-xs">Thank you for reviewing Shorubenix Info Technology on Google.</p>
+                  <p className="text-gray-300 text-xs mb-4">Your review is live on our website! Post it on Google Reviews too so others can find us easily:</p>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href={googleReviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn bu_tn w-full py-2.5 text-xs font-bold justify-center gap-2"
+                    >
+                      <FaGoogle size={14} /> Also Post on Google Reviews →
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowReviewModal(false)
+                        setSubmittedSuccess(false)
+                      }}
+                      className="text-xs text-gray-400 hover:text-white py-1.5"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handlePostReview} className="space-y-4 text-left">

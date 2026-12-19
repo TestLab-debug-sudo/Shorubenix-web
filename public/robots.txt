@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
 # AEO & LLM Crawler Permissions
 User-agent: ChatGPT-User
